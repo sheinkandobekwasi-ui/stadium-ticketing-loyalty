@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 4L55 12V32C55 45.5 44.8 55.6 32 60C19.2 55.6 9 45.5 9 32V12L32 4Z" fill="#B91C1C" stroke="#FCD116" stroke-width="2.5"/>
+  <circle cx="32" cy="29" r="13" fill="#FFFFFF" stroke="#FCD116" stroke-width="2"/>
+  <path d="M24 31L28 21L32 27L36 21L40 31H24Z" fill="#B91C1C"/>
+  <circle cx="32" cy="34" r="3.5" fill="#111827"/>
+  <text x="32" y="52" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800">KOTOKO</text>
+</svg>

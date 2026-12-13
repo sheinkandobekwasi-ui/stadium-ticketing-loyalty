@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isGovernanceAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && (
+          userDoc().role == 'admin'
+          || userDoc().adminRole in [
+            'Super Admin',
+            'Discipline Auditor',
+            'Matchday Gate Officer',
+            'Club Compliance Officer'
+          ]
+        );
+    }
+
+    function isSuperAdmin() {
+      return isGovernanceAdmin()
+        && (!('adminRole' in userDoc()) || userDoc().adminRole == 'Super Admin');
+    }
+
+    // Users / Supporters & Admin Profiles
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isGovernanceAdmin());
+      allow create, update: if isGovernanceAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    // Clubs & Binding Property-Damage Liability Agreements
+    match /clubs/{clubId} {
+      allow read: if isSignedIn();
+      allow create, update: if isGovernanceAdmin()
+        && request.resource.data.agreedToLiability is bool
+        && request.resource.data.totalDamageTaxOwed >= 0;
+      allow delete: if isSuperAdmin();
+    }
+
+    // Scheduled Matches
+    match /matches/{matchId} {
+      allow read: if isSignedIn();
+      allow create, update: if isGovernanceAdmin()
+        && request.resource.data.basePriceGHS > 0;
+      allow delete: if isSuperAdmin();
+    }
+
+    // Fandom-Segregated Stadium Seats
+    match /seats/{seatId} {
+      allow read: if isSignedIn();
+      allow create, update: if isGovernanceAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    // Identity-Bound Tickets (Adult Ghana Card / Dependent Minor)
+    match /tickets/{ticketId} {
+      allow read: if isSignedIn()
+        && (isGovernanceAdmin() || resource.data.buyerUid == request.auth.uid);
+      allow create, update: if isGovernanceAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    // GH₵ Payment Transactions (MoMo / Card / Bank)
+    match /transactions/{transactionId} {
+      allow read: if isSignedIn()
+        && (isGovernanceAdmin() || resource.data.buyerUid == request.auth.uid);
+      allow create, update: if isGovernanceAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    // Verified Gate Turnstile Attendance Logs
+    match /attendance_logs/{logId} {
+      allow read: if isSignedIn()
+        && (isGovernanceAdmin() || resource.data.supporterUid == request.auth.uid);
+      allow create, update: if isGovernanceAdmin();
+      allow delete: if isSuperAdmin();
+    }
+
+    // End-of-Day Seat Damage Audits & Club Revenue Tax Assessments
+    match /seat_incidents/{incidentId} {
+      allow read: if isGovernanceAdmin();
+      allow create, update: if isGovernanceAdmin()
+        && request.resource.data.repairCostGHS > 0;
+      allow delete: if isSuperAdmin();
+    }
+  }
+}

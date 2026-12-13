@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 4L55 12V32C55 45.5 44.8 55.6 32 60C19.2 55.6 9 45.5 9 32V12L32 4Z" fill="#065F46" stroke="#34D399" stroke-width="2.5"/>
+  <circle cx="32" cy="29" r="12" fill="#022C22" stroke="#FCD116" stroke-width="2"/>
+  <path d="M26 30L30 23L34 28L38 24V34H26V30Z" fill="#34D399"/>
+  <text x="32" y="52" text-anchor="middle" fill="#ECFDF5" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800">DREAMS</text>
+</svg>

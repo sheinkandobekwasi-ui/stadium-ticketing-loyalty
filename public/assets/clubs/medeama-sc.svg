@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 4L55 12V32C55 45.5 44.8 55.6 32 60C19.2 55.6 9 45.5 9 32V12L32 4Z" fill="#6D28D9" stroke="#F59E0B" stroke-width="2.5"/>
+  <path d="M20 26L32 16L44 26L32 42L20 26Z" fill="#F59E0B"/>
+  <circle cx="32" cy="28" r="5" fill="#4C1D95"/>
+  <text x="32" y="52" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800">MED</text>
+</svg>

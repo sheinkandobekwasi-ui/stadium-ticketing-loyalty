@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 4L55 12V32C55 45.5 44.8 55.6 32 60C19.2 55.6 9 45.5 9 32V12L32 4Z" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
+  <path d="M21 37V21H26L38 33V21H43V37H38L26 25V37H21Z" fill="#38BDF8"/>
+  <text x="32" y="52" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800">NFC</text>
+</svg>

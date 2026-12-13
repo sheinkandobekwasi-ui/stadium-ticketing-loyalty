@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 4L55 12V32C55 45.5 44.8 55.6 32 60C19.2 55.6 9 45.5 9 32V12L32 4Z" fill="#1E3A8A" stroke="#FCD116" stroke-width="2.5"/>
+  <rect x="13" y="15" width="38" height="10" rx="2" fill="#DC2626"/>
+  <rect x="13" y="25" width="38" height="10" rx="2" fill="#FACC15"/>
+  <path d="M32 20C36.4 20 40 23.6 40 28C40 31.8 37.3 35 33.7 35.8V45H30.3V35.8C26.7 35 24 31.8 24 28C24 23.6 27.6 20 32 20Z" fill="#0F172A"/>
+  <text x="32" y="52" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800">AHO</text>
+</svg>

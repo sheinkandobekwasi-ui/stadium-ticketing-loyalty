@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M32 4L55 12V32C55 45.5 44.8 55.6 32 60C19.2 55.6 9 45.5 9 32V12L32 4Z" fill="#14532D" stroke="#FACC15" stroke-width="2.5"/>
+  <path d="M32 16L42 30H35V40H29V30H22L32 16Z" fill="#FACC15"/>
+  <text x="32" y="52" text-anchor="middle" fill="#FEF9C3" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800">SAM</text>
+</svg>
